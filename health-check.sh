@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# health-check.sh — a small Linux server health-check tool.
+# health-check.sh - a small Linux server health-check tool.
 #
 # Shows disk, memory, load/uptime, open ports, failed SSH logins and the
 # top processes, in a readable report or as JSON (--json) for scripts and
@@ -12,7 +12,7 @@
 #   1  warnings or critical issues found (disk/memory pressure, high load)
 #   2  usage error (unknown option)
 #
-# Author: Sameer Mohammed — MIT licensed, see LICENSE.
+# Author: Sameer Mohammed - MIT licensed, see LICENSE.
 
 # -u: treat unset variables as errors (catches typos).
 # We deliberately do NOT use -e: one failing check should not kill the report.
@@ -163,7 +163,7 @@ CPU_CORES="$(nproc 2>/dev/null || echo 1)"
 
 UPTIME_SECONDS=0
 if [ -r /proc/uptime ]; then
-    # /proc/uptime: "123456.78 98765.43" — first field is uptime seconds.
+    # /proc/uptime: "123456.78 98765.43" - first field is uptime seconds.
     UPTIME_SECONDS="$(awk '{printf "%d", $1}' /proc/uptime)"
 fi
 
@@ -245,7 +245,7 @@ fi
 # ---------------------------------------------------------------------------
 # Collect: failed SSH logins.
 # Preferred: systemd journal, last 24 hours. Fallback: auth log files.
-# Without permission this stays "unavailable" — that is expected, not an error.
+# Without permission this stays "unavailable" - that is expected, not an error.
 # ---------------------------------------------------------------------------
 SSH_FAILED_COUNT=""
 SSH_SOURCE="unavailable"
@@ -346,7 +346,7 @@ section() {
     printf '\n%s%s%s\n' "$C_CYAN$C_BOLD" "$1" "$C_RESET"
 }
 
-printf '%sServer Health Check%s — %s\n' "$C_BOLD" "$C_RESET" "$HOSTNAME_VAL"
+printf '%sServer Health Check%s - %s\n' "$C_BOLD" "$C_RESET" "$HOSTNAME_VAL"
 printf 'OS: %s | Kernel: %s | Uptime: %s\n' \
     "$OS_VAL" "$KERNEL_VAL" "$(human_uptime "$UPTIME_SECONDS")"
 
@@ -382,7 +382,7 @@ section "Failed SSH logins"
 if [ -n "$SSH_FAILED_COUNT" ]; then
     printf '  %s failed login attempt(s) [%s]\n' "$SSH_FAILED_COUNT" "$SSH_SOURCE"
 else
-    printf '  Unavailable (no permission to read SSH logs — try sudo, or check journal access).\n'
+    printf '  Unavailable (no permission to read SSH logs - try sudo, or check journal access).\n'
 fi
 
 section "Top processes (by CPU)"
@@ -397,9 +397,9 @@ fi
 
 printf '\n'
 case "$STATUS_LEVEL" in
-    2) printf '%sStatus: CRITICAL — check disk/memory above.%s\n' "$C_RED$C_BOLD" "$C_RESET" ;;
-    1) printf '%sStatus: WARNING — something needs attention above.%s\n' "$C_YELLOW$C_BOLD" "$C_RESET" ;;
-    *) printf '%sStatus: OK — everything looks healthy.%s\n' "$C_GREEN$C_BOLD" "$C_RESET" ;;
+    2) printf '%sStatus: CRITICAL - check disk/memory above.%s\n' "$C_RED$C_BOLD" "$C_RESET" ;;
+    1) printf '%sStatus: WARNING - something needs attention above.%s\n' "$C_YELLOW$C_BOLD" "$C_RESET" ;;
+    *) printf '%sStatus: OK - everything looks healthy.%s\n' "$C_GREEN$C_BOLD" "$C_RESET" ;;
 esac
 
 [ "$STATUS_LEVEL" -eq 0 ] && exit 0 || exit 1
