@@ -9,16 +9,16 @@ One script, no installation of packages, no root required.
 
 It reports:
 
-- **Load & uptime** — 1/5/15-minute load average vs CPU cores
-- **Memory** — used percentage and available MB
-- **Disk** — root filesystem usage
-- **Open ports** — listening TCP/UDP ports (via `ss`, falling back to `netstat`)
-- **Failed SSH logins** — last 24 hours from the systemd journal, or from
+- **Load & uptime** - 1/5/15-minute load average vs CPU cores
+- **Memory** - used percentage and available MB
+- **Disk** - root filesystem usage
+- **Open ports** - listening TCP/UDP ports (via `ss`, falling back to `netstat`)
+- **Failed SSH logins** - last 24 hours from the systemd journal, or from
   `/var/log/auth.log` / `/var/log/secure` when readable
-- **Top processes** — top 5 by CPU
+- **Top processes** - top 5 by CPU
 
 Anything it cannot read (for example SSH logs without permission) is
-reported as *unavailable* instead of crashing — the rest of the report
+reported as *unavailable* instead of crashing - the rest of the report
 still works.
 
 ## Install
@@ -48,7 +48,7 @@ chmod +x health-check.sh
 Example output:
 
 ```text
-Server Health Check — my-server
+Server Health Check - my-server
 OS: Ubuntu 24.04 LTS | Kernel: 6.8.0 | Uptime: 12d 4h 31m
 
 Load
@@ -73,7 +73,7 @@ Top processes (by CPU)
     1234    8.2    4.1  node
      987    2.0    1.3  nginx
 
-Status: OK — everything looks healthy.
+Status: OK - everything looks healthy.
 ```
 
 ### JSON output
@@ -103,7 +103,7 @@ open ports, failed SSH logins, top processes and an overall `status`
 
 | Code | Meaning |
 | ---- | ------- |
-| `0` | Healthy — no warnings |
+| `0` | Healthy - no warnings |
 | `1` | Warnings or critical issues (disk/memory ≥ 80%, or load > 2× cores) |
 | `2` | Usage error (unknown option) |
 
